@@ -41,14 +41,18 @@ The assistant answers questions about the invoice in front of it, how the checks
 - **Cloudflare Turnstile** is asked once per invoice, only when the person starts typing.
 - **Rate limited**, and a model outage is reported without using up a question.
 
+## Follow-up questions
+
+A follow-up such as "Explain that more simply" or "And line 3?" works because the last few on-topic questions and answers travel with the next question. They are carried by the browser but **sealed**, so they cannot be edited or forged, and a token from another invoice is ignored. Only the last three exchanges are kept, refused or doubtful answers are never remembered, and the new question must itself be about the invoice: earlier on-topic questions cannot be used to smuggle in an off-topic one.
+
 ## Cost control
 
 The assistant uses a small model chosen in the admin, separate from the one that reads invoices, with a short answer limit and no fallback model. Each question is a single, small request.
 
 ## What it does not do
 
-Each question is answered on its own, so there is no memory of earlier questions. Nothing about the invoice or the conversation is stored, and the assistant does not give tax, legal or accounting advice.
+Nothing about the invoice or the conversation is stored on the server, and the assistant does not give tax, legal or accounting advice.
 
 ## How it is tested
 
-The assistant has its own automated tests: that a question about the invoice is answered and counted, that an out-of-scope question always gets the fixed refusal even if the model answers, that links and invented figures never reach the person, that limits follow the plan and the daily cap, that a re-check keeps the same count, that a model failure is not counted, that the spam check is required once, and that the suggested questions name what was actually found.
+The assistant has its own automated tests: that a question about the invoice is answered and counted, that an out-of-scope question always gets the fixed refusal even if the model answers, that links and invented figures never reach the person, that limits follow the plan and the daily cap, that a re-check keeps the same count, that a model failure is not counted, that the spam check is required once, that the suggested questions name what was actually found, and that follow-ups use earlier exchanges while forged, foreign and refused ones are ignored.

@@ -18,6 +18,8 @@ One invoice at a time is fine for a trial and painful for a month of invoices. B
 | **Invoice list** | One row per invoice with a status and a one-line summary, such as "2 errors, 120.00" or "No errors found". Beside the review on a desktop, a sideways strip on a phone. |
 | **One review at a time** | The full review of the selected invoice: summary, details, tax check, findings, evidence, report download and the assistant. |
 | **Progress and counts** | A progress bar and counts of invoices with errors, with warnings and clean, so a large batch can be scanned at a glance. |
+| **Filter by outcome** | The counts are buttons: show only invoices with errors, with warnings, clean or not checked. Press again to show all. |
+| **Download all reports** | One ZIP with a PDF report per invoice and a summary sheet with the result, counts and potential discrepancy for each. Built from the same sealed report data as a single download, and the temporary file is deleted as soon as it is sent. |
 | **Stop remaining** | Stops the rest of the batch after the current invoice. |
 | **Try again** | Retries one invoice that failed for a temporary reason. |
 | **Re-check in place** | Correcting a value re-runs the checks for that invoice only, without leaving the page. |

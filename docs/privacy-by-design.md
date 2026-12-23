@@ -21,7 +21,7 @@ The AI vision read is switched on or off by an administrator. There is no per-vi
 
 ## The invoice assistant
 
-The assistant answers questions about one invoice. To answer, it is given the **extracted fields, line items and findings as text**, never the PDF or the page images, and the question. Nothing about the invoice or the conversation is stored: each question is answered on its own, and only counters (how many questions were asked for an invoice) are kept for a short time to enforce limits. See [Invoice assistant](invoice-assistant.md).
+The assistant answers questions about one invoice. To answer, it is given the **extracted fields, line items and findings as text**, never the PDF or the page images, and the question. Nothing about the invoice or the conversation is stored on the server. The last few exchanges needed for a follow-up are carried by the visitor's browser in a sealed form, and only counters (how many questions were asked for an invoice) are kept for a short time to enforce limits. See [Invoice assistant](invoice-assistant.md).
 
 ## Evaluation data is separate
 
